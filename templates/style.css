@@ -1,0 +1,359 @@
+:root {
+    --primary: #4cc9f0; /* Bleu clair */
+    --secondary: #4361ee; /* Bleu plus foncé */
+    --accent: #3a86ff; /* Bleu vif */
+    --dark: #0d1b2a; /* Fond principal très sombre */
+    --darker: #1b263b; /* Fond de section sombre */
+    --light: #f8f9fa; /* Texte clair */
+    --muted: #adb5bd; /* Texte secondaire */
+    --card-bg: rgba(255, 255, 255, 0.05); /* Arrière-plan transparent */
+    --input-bg: rgba(255, 255, 255, 0.08); /* Arrière-plan des champs */
+    --border-color: rgba(255, 255, 255, 0.15);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--dark), var(--darker));
+    color: var(--light);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 0;
+}
+
+.container {
+    max-width: 900px;
+    width: 95%;
+    margin: 0 auto;
+    padding: 2.5rem;
+    background: var(--darker);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* --- En-tête du formulaire --- */
+.form-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.icon-large {
+    font-size: 3.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+h1 {
+    margin: 0.5rem 0 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.form-header p {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* --- Sections du formulaire --- */
+.form-section {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.form-section:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.icon-title {
+    font-size: 1.5rem;
+    margin-right: 10px;
+    color: var(--accent);
+}
+
+/* --- Champs de formulaire --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--light);
+    font-size: 1rem;
+}
+
+.icon-input {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--light);
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
+}
+
+textarea {
+    resize: vertical;
+}
+
+small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Styles pour les éléments dynamiques (Expérience, Éducation, Compétences Cruciales) */
+.experience-item,
+.education-item,
+.crucial-skill-group {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    border-left: 5px solid var(--accent);
+    position: relative;
+}
+
+.experience-item hr,
+.education-item hr,
+.crucial-skill-group hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 1rem 0;
+}
+
+/* Styles pour les Opérations (sous Expérience) */
+.operation-list-container {
+    margin-top: 1rem;
+}
+
+.operations-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.operation-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.operation-item input[type="text"] {
+    flex-grow: 1;
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.remove-operation-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.5rem;
+    transition: color 0.3s;
+}
+
+.remove-operation-btn:hover {
+    color: #c0392b;
+}
+
+.add-small-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Styles pour le champ Langues */
+.language-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.language-item input[type="text"] {
+    flex: 2;
+}
+
+.language-item select {
+    flex: 1;
+    min-width: 120px;
+}
+
+.remove-language-btn {
+    background: none;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.remove-language-btn:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* --- Boutons généraux --- */
+.add-button,
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: var(--transition);
+}
+
+.add-button {
+    background-color: var(--secondary);
+    color: var(--light);
+    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+}
+
+.add-button:hover {
+    background-color: #3650ce;
+    transform: translateY(-2px);
+}
+
+.submit-button {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: white;
+    font-size: 1.1rem;
+    width: 100%;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    margin-top: 2.5rem;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.add-button i,
+.submit-button i {
+    margin-right: 8px;
+}
+
+.remove-button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    float: right;
+    transition: background-color 0.3s;
+    margin-bottom: 1rem;
+}
+
+.remove-button:hover {
+    background: #c0392b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .language-item {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+
+    .language-item select {
+        min-width: 100%;
+    }
+
+    .remove-button {
+        float: none;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}

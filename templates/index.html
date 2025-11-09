@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de CV Dynamique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="form-header">
+            <i class="fas fa-file-alt icon-large"></i>
+            <h1>Créez Votre Résumé Dynamique</h1>
+            <p>Remplissez les champs pour générer un CV professionnel et stylisé.</p>
+        </header>
+
+       <form id="resume-form" method="POST" action="/download-pdf">
+            
+            <section class="form-section personal-info-section">
+                <h2><i class="fas fa-user icon-title"></i> Informations Personnelles</h2>
+                <div class="form-row">
+                    <div class="form-group"><label for="firstName"><i class="fas fa-signature icon-input"></i> Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Votre prénom" required></div>
+                    <div class="form-group"><label for="lastName"><i class="fas fa-signature icon-input"></i> Nom</label><input type="text" id="lastName" name="lastName" placeholder="Votre nom" required></div>
+                </div>
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope icon-input"></i> Email</label>
+                    <input type="email" id="email" name="email" placeholder="votre.email@exemple.com" required>
+                </div>
+            </section>
+
+            <section class="form-section summary-section">
+                <h2><i class="fas fa-info-circle icon-title"></i> Résumé Professionnel</h2>
+                <div class="form-group">
+                    <label for="summary"><i class="fas fa-paragraph icon-input"></i> Votre Résumé (3-4 lignes)</label>
+                    <textarea id="summary" name="summary" rows="4" placeholder="Décrivez votre expérience et vos objectifs professionnels."></textarea>
+                </div>
+            </section>
+            
+            <section class="form-section crucial-skills-section">
+                <h2><i class="fas fa-star icon-title"></i> Compétences Cruciales Détaillées</h2>
+                <small>Ex: Linux Administration: RedHat, Ubuntu, Advanced Bash scripting</small>
+                
+                <div id="crucial-skills-container">
+                    <div class="crucial-skill-group" id="crucial-skill-1">
+                        <div class="form-group">
+                            <label for="skillGroupTitle-1"><i class="fas fa-layer-group icon-input"></i> Titre du Groupe de Compétences</label>
+                            <input type="text" id="skillGroupTitle-1" name="skillGroupTitle-1" placeholder="Ex: Cloud Platforms">
+                        </div>
+                        <div class="form-group">
+                            <label for="skillDetails-1"><i class="fas fa-list icon-input"></i> Détails des Compétences (Séparez par des virgules)</label>
+                            <textarea id="skillDetails-1" name="skillDetails-1" rows="2" placeholder="Ex: AWS (EC2, ECS, ECR, VPC), Azure, Google Cloud"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" id="add-crucial-skill-btn" class="add-button"><i class="fas fa-plus"></i> Ajouter un Groupe de Compétences</button>
+            </section>
+
+            <section class="form-section experience-section">
+                <h2><i class="fas fa-briefcase icon-title"></i> Expérience Professionnelle</h2>
+                
+                <div id="experience-container">
+                    <div class="experience-item" id="experience-1">
+                        <div class="form-row">
+                            <div class="form-group"><label for="jobTitle-1"><i class="fas fa-user-tie icon-input"></i> Titre du Travail</label><input type="text" id="jobTitle-1" name="jobTitle-1" placeholder="Ex: Ingénieur DevOps"></div>
+                            <div class="form-group"><label for="companyName-1"><i class="fas fa-building icon-input"></i> Nom de l'Entreprise</label><input type="text" id="companyName-1" name="companyName-1" placeholder="Ex: Nexlify Tech"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="companyAddress-1"><i class="fas fa-map-marker-alt icon-input"></i> Adresse (Optionnel)</label><input type="text" id="companyAddress-1" name="companyAddress-1" placeholder="Ville, Pays"></div>
+                            <div class="form-group"><label for="companyPhone-1"><i class="fas fa-phone icon-input"></i> Téléphone (Optionnel)</label><input type="tel" id="companyPhone-1" name="companyPhone-1" placeholder="+1 234 567 890"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="startDate-1"><i class="fas fa-calendar-alt icon-input"></i> Date de Début</label><input type="date" id="startDate-1" name="startDate-1"></div>
+                            <div class="form-group"><label for="endDate-1"><i class="fas fa-calendar-alt icon-input"></i> Date de Fin</label><input type="date" id="endDate-1" name="endDate-1"></div>
+                        </div>
+                        
+                        <div class="operation-list-container">
+                            <label><i class="fas fa-tasks icon-input"></i> Opérations / Réalisations Menées</label>
+                            <div class="operations-container" id="operations-1">
+                                <div class="operation-item">
+                                    <input type="text" name="operation-1[]" placeholder="Décrivez une opération spécifique (Ex: Automatisation des déploiements avec Jenkins)">
+                                    <button type="button" class="remove-operation-btn" onclick="this.parentNode.remove()"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            <button type="button" class="add-operation-btn add-small-btn" data-exp-id="1"><i class="fas fa-plus"></i> Ajouter une Opération</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" id="add-experience-btn" class="add-button"><i class="fas fa-plus"></i> Ajouter une Expérience</button>
+            </section>
+            
+            <section class="form-section education-section">
+                <h2><i class="fas fa-graduation-cap icon-title"></i> Éducation et Diplômes</h2>
+                
+                <div id="education-container">
+                    <div class="education-item" id="education-1">
+                        <div class="form-group"><label for="institution-1"><i class="fas fa-university icon-input"></i> Nom de l'Institution</label><input type="text" id="institution-1" name="institution-1" placeholder="Ex: Université de Dschang"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="degree-1"><i class="fas fa-certificate icon-input"></i> Diplôme Obtenu</label><input type="text" id="degree-1" name="degree-1" placeholder="Ex: Licence, Master"></div>
+                            <div class="form-group"><label for="graduationYear-1"><i class="fas fa-calendar-check icon-input"></i> Année d'Obtention</label><input type="number" id="graduationYear-1" name="graduationYear-1" min="1950" max="2099" step="1" placeholder="Ex: 2023"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fieldOfStudy-1"><i class="fas fa-book-open icon-input"></i> Filière/Domaine d'Étude</label>
+                            <input list="filieres-list" id="fieldOfStudy-1" name="fieldOfStudy-1" placeholder="Commencez à taper pour rechercher...">
+                            <datalist id="filieres-list">
+                                </datalist>
+                            <small>Saisissez le domaine d'étude exact si absent de la liste.</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" id="add-education-btn" class="add-button"><i class="fas fa-plus"></i> Ajouter une Éducation</button>
+            </section>
+            
+            <section class="form-section languages-section">
+                <h2><i class="fas fa-globe icon-title"></i> Langues Parlées</h2>
+                <div id="languages-container">
+                    <div class="language-item">
+                        <input type="text" name="language[]" placeholder="Langue (Ex: Français)">
+                        <select name="level[]">
+                            <option value="natif">Natif</option>
+                            <option value="bilingue">Bilingue</option>
+                            <option value="professionnel">Professionnel</option>
+                            <option value="courant">Courant</option>
+                            <option value="débutant">Débutant</option>
+                        </select>
+                        <button type="button" class="remove-language-btn" onclick="this.parentNode.remove()"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <button type="button" id="add-language-btn" class="add-button"><i class="fas fa-plus"></i> Ajouter une Langue</button>
+            </section>
+
+            <button type="submit" class="submit-button"><i class="fas fa-check-circle"></i>Generate</button>
+
+        </form>
+    </div>
+
+    <script>
+        // Liste des filières pour la suggestion (plus de 200)
+        const filieres = [
+            "Intelligence Artificielle", "Science des Données (Data Science)", "Apprentissage Automatique (Machine Learning)", "Génie Logiciel",
+            "Cybersécurité", "Développement Web Full-Stack", "Réseaux et Systèmes", "Cloud Computing (AWS, Azure, GCP)",
+            "Administration de Bases de Données", "Informatique Quantique", "Interaction Homme-Machine (IHM)", "Robotique",
+            "Systèmes Embarqués", "Bio-informatique", "Traitement du Langage Naturel (NLP)", "Théorie des Graphes", 
+            "Design UX/UI", "Gestion de Projet IT", "Management des Systèmes d'Information", "Audit et Conseil IT",
+            "Économie", "Finance", "Comptabilité", "Marketing Digital", "Ressources Humaines", "Droit des Affaires", 
+            "Droit Public", "Sciences Politiques", "Relations Internationales", "Histoire", "Géographie", "Sociologie",
+            "Psychologie", "Philosophie", "Lettres Modernes", "Langues Étrangères Appliquées (LEA)", "Traduction/Interprétation",
+            "Mathématiques", "Physique", "Chimie", "Biologie", "Géologie", "Génie Civil", "Génie Mécanique", 
+            "Génie Électrique", "Génie Chimique", "Aéronautique", "Environnement et Écologie", "Santé Publique", 
+            "Médecine", "Pharmacie", "Kinésithérapie", "Sciences Infirmières", "Nutrition", "Architecture", 
+            "Urbanisme", "Arts Plastiques", "Musique", "Théâtre", "Cinéma", "Journalisme", "Communication",
+            "Logistique et Transport", "Assurance", "Banque", "Actuariat", "Statistiques", "Épidémiologie",
+            "Pédagogie", "Didactique", "Éducation Spécialisée", "Ingénierie de la Formation",
+            "Agriculture et Agroalimentaire", "Viticulture", "Oenologie", "Foresterie", "Horticulture",
+            // Placeholder pour les 200+ filières
+            "Génie des Matériaux", "Mines et Métallurgie", "Génie Industriel", "Traitement des Eaux",
+            "Énergie Renouvelable", "Domotique", "Météorologie", "Océanographie", "Biotechnologie",
+            "Génétique", "Microbiologie", "Toxicologie", "Archéologie", "Anthropologie", "Linguistique",
+            "Arts du Spectacle", "Communication des Organisations", "Publicité", "Relations Publiques",
+            "Réglementation et Conformité", "Gestion de la Chaîne Logistique (SCM)", "E-commerce",
+            "Ingénierie Financière", "Contrôle de Gestion", "Fiscalité", "Génie des Systèmes",
+            "Intelligence Économique", "Veille Technologique", "Design Industriel", "Ergonomie",
+            "Réalité Virtuelle et Augmentée", "Blockchain", "Analyse Financière", "Conseil en Management",
+            "Gestion des Risques", "Management de l'Innovation", "Qualité, Sécurité, Environnement (QSE)",
+            "Management Hôtelier", "Tourisme", "Sport et Loisirs", "Droit International", "Criminologie",
+            "Éthique et Technologies", "Économie de l'Environnement", "Économie du Développement",
+            "Pêche et Aquaculture", "Zootechnie", "Agroforesterie", "Télédétection", "Géomatique",
+            "Génie Biomédical", "Imagerie Médicale", "Prothésie et Orthésie", "Radiologie", "Ophtalmologie",
+            "Odontologie", "Histoire de l'Art", "Restauration du Patrimoine", "Design Graphique",
+            "Photographie", "Infographie", "Édition", "Librairie", "Conservation des Archives",
+            "Documentation", "Bibliothéconomie", "Écriture Créative", "Didactique des Langues",
+            "Audiovisuel et Multimédia", "Production Cinématographique", "Scénographie", "Sonorisation",
+            "Électronique et Informatique Industrielle (EII)", "Maintenance Industrielle",
+            "Automatisation et Instrumentation", "Télécommunications", "Réseaux sans Fil (Wireless)",
+            "Sécurité des Systèmes d'Information", "Test Logiciel", "Assurance Qualité Logiciel",
+            "Gestion de Base de Données NoSQL", "DevOps", "Administration Systèmes Linux", "Virtualisation et Conteneurisation",
+            "Architecture Logicielle", "Conception de Jeux Vidéo", "Moteur de Recherche et Référencement",
+            "Analyse Big Data", "Data Mining", "Modélisation Statistique", "Biostatistique",
+            "Analyse du Comportement", "Neurosciences", "Psychologie Clinique", "Psychologie du Travail",
+            "Analyse Urbaine", "Aménagement du Territoire", "Logement et Habitat", "Démographie",
+            "Géopolitique", "Relations Commerciales Internationales", "Commerce Équitable",
+            "Microfinance", "Évaluation de Projets", "Planification Stratégique", "Audit Interne",
+            "Conduite du Changement", "Ingénierie Pédagogique", "Formation à Distance (e-learning)",
+            "Accessibilité Numérique", "Gestion des Crises", "Sécurité Civile", "Défense et Sécurité",
+            "Cryptographie", "Sécurité des Applications Web", "Forensique Numérique", "Ethical Hacking",
+            "Métrologie", "Normalisation", "Propriété Intellectuelle", "Management de l'Équipe",
+            "Développement Personnel", "Coaching Professionnel", "Intelligence Émotionnelle",
+            "Gestion des Conflits", "Négociation Commerciale", "Vente et Distribution", "Merchandising",
+            "Gestion de la Marque (Branding)", "Veille Stratégique", "Business Intelligence (BI)",
+            "Systèmes d'Information Géographique (SIG)", "Modélisation 3D", "Réparation Navale",
+            "Maintenance Aéronautique", "Chimie Organique", "Chimie Analytique", "Génie des Procédés",
+            "Pétrochimie", "Polymères et Composites", "Cosmétique", "Parfumerie", "Science Culinaires",
+            "Hôtellerie de Luxe", "Restauration Collective", "Diététique", "Gestion de la Qualité Alimentaire"
+        ];
+
+        // 1. Remplir le datalist pour la recherche de filière
+        const datalist = document.getElementById('filieres-list');
+        filieres.forEach(filiere => {
+            let option = document.createElement('option');
+            option.value = filiere;
+            datalist.appendChild(option);
+        });
+
+        // Fonction pour gérer la numérotation des ID
+        let experienceCount = 1;
+        let educationCount = 1;
+        let crucialSkillCount = 1;
+
+        // 2. Logique pour l'ajout d'une Opération (dans une expérience spécifique)
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.add-operation-btn')) {
+                const button = e.target.closest('.add-operation-btn');
+                const expId = button.dataset.expId;
+                const container = document.getElementById(`operations-${expId}`);
+                
+                let newOperation = document.createElement('div');
+                newOperation.className = 'operation-item new-item';
+                newOperation.innerHTML = `
+                    <input type="text" name="operation-${expId}[]" placeholder="Décrivez une autre opération spécifique">
+                    <button type="button" class="remove-operation-btn" onclick="this.parentNode.remove()"><i class="fas fa-times"></i></button>
+                `;
+                container.appendChild(newOperation);
+            }
+        });
+
+        // 3. Logique pour l'ajout d'une Expérience Professionnelle complète
+        document.getElementById('add-experience-btn').addEventListener('click', function() {
+            experienceCount++;
+            let container = document.getElementById('experience-container');
+            
+            let newExperience = document.createElement('div');
+            newExperience.className = 'experience-item new-item';
+            newExperience.id = 'experience-' + experienceCount;
+            
+            newExperience.innerHTML = `
+                <hr>
+                <button type="button" class="remove-button" onclick="this.parentNode.remove()">
+                    <i class="fas fa-trash"></i> Supprimer l'Expérience
+                </button>
+                <div class="form-row">
+                    <div class="form-group"><label for="jobTitle-${experienceCount}"><i class="fas fa-user-tie icon-input"></i> Titre du Travail</label><input type="text" id="jobTitle-${experienceCount}" name="jobTitle-${experienceCount}" placeholder="Titre du Travail"></div>
+                    <div class="form-group"><label for="companyName-${experienceCount}"><i class="fas fa-building icon-input"></i> Nom de l'Entreprise</label><input type="text" id="companyName-${experienceCount}" name="companyName-${experienceCount}" placeholder="Nom de l'Entreprise"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="companyAddress-${experienceCount}"><i class="fas fa-map-marker-alt icon-input"></i> Adresse (Optionnel)</label><input type="text" id="companyAddress-${experienceCount}" name="companyAddress-${experienceCount}" placeholder="Ville, Pays"></div>
+                    <div class="form-group"><label for="companyPhone-${experienceCount}"><i class="fas fa-phone icon-input"></i> Téléphone (Optionnel)</label><input type="tel" id="companyPhone-${experienceCount}" name="companyPhone-${experienceCount}" placeholder="Numéro de Téléphone"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="startDate-${experienceCount}"><i class="fas fa-calendar-alt icon-input"></i> Date de Début</label><input type="date" id="startDate-${experienceCount}" name="startDate-${experienceCount}"></div>
+                    <div class="form-group"><label for="endDate-${experienceCount}"><i class="fas fa-calendar-alt icon-input"></i> Date de Fin</label><input type="date" id="endDate-${experienceCount}" name="endDate-${experienceCount}"></div>
+                </div>
+                
+                <div class="operation-list-container">
+                    <label><i class="fas fa-tasks icon-input"></i> Opérations / Réalisations Menées</label>
+                    <div class="operations-container" id="operations-${experienceCount}">
+                        <div class="operation-item">
+                            <input type="text" name="operation-${experienceCount}[]" placeholder="Décrivez une opération spécifique">
+                            <button type="button" class="remove-operation-btn" onclick="this.parentNode.remove()"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-operation-btn add-small-btn" data-exp-id="${experienceCount}"><i class="fas fa-plus"></i> Ajouter une Opération</button>
+                </div>
+            `;
+            container.appendChild(newExperience);
+        });
+        
+        // 4. Logique pour l'ajout d'un diplôme (Éducation)
+        document.getElementById('add-education-btn').addEventListener('click', function() {
+            educationCount++;
+            let container = document.getElementById('education-container');
+            
+            let newEducation = document.createElement('div');
+            newEducation.className = 'education-item new-item';
+            newEducation.id = 'education-' + educationCount;
+            
+            newEducation.innerHTML = `
+                <hr>
+                <button type="button" class="remove-button" onclick="this.parentNode.remove()">
+                    <i class="fas fa-trash"></i> Supprimer le Diplôme
+                </button>
+                <div class="form-group"><label for="institution-${educationCount}"><i class="fas fa-university icon-input"></i> Nom de l'Institution</label><input type="text" id="institution-${educationCount}" name="institution-${educationCount}" placeholder="Nom de l'Institution"></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="degree-${educationCount}"><i class="fas fa-certificate icon-input"></i> Diplôme Obtenu</label><input type="text" id="degree-${educationCount}" name="degree-${educationCount}" placeholder="Ex: Licence, Master"></div>
+                    <div class="form-group"><label for="graduationYear-${educationCount}"><i class="fas fa-calendar-check icon-input"></i> Année d'Obtention</label><input type="number" id="graduationYear-${educationCount}" name="graduationYear-${educationCount}" min="1950" max="2099" step="1" placeholder="Ex: 2024"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fieldOfStudy-${educationCount}"><i class="fas fa-book-open icon-input"></i> Filière/Domaine d'Étude</label>
+                    <input list="filieres-list" id="fieldOfStudy-${educationCount}" name="fieldOfStudy-${educationCount}" placeholder="Commencez à taper pour rechercher...">
+                </div>
+            `;
+            container.appendChild(newEducation);
+        });
+
+        // 5. Logique pour l'ajout d'un Groupe de Compétences Cruciales
+        document.getElementById('add-crucial-skill-btn').addEventListener('click', function() {
+            crucialSkillCount++;
+            let container = document.getElementById('crucial-skills-container');
+            
+            let newSkill = document.createElement('div');
+            newSkill.className = 'crucial-skill-group new-item';
+            newSkill.id = 'crucial-skill-' + crucialSkillCount;
+            
+            newSkill.innerHTML = `
+                <hr>
+                <button type="button" class="remove-button" onclick="this.parentNode.remove()">
+                    <i class="fas fa-trash"></i> Supprimer le Groupe
+                </button>
+                <div class="form-group">
+                    <label for="skillGroupTitle-${crucialSkillCount}"><i class="fas fa-layer-group icon-input"></i> Titre du Groupe de Compétences</label>
+                    <input type="text" id="skillGroupTitle-${crucialSkillCount}" name="skillGroupTitle-${crucialSkillCount}" placeholder="Ex: Virtualization">
+                </div>
+                <div class="form-group">
+                    <label for="skillDetails-${crucialSkillCount}"><i class="fas fa-list icon-input"></i> Détails des Compétences (Séparez par des virgules)</label>
+                    <textarea id="skillDetails-${crucialSkillCount}" name="skillDetails-${crucialSkillCount}" rows="2" placeholder="Ex: VMware, Hyper-V, KVM"></textarea>
+                </div>
+            `;
+            container.appendChild(newSkill);
+        });
+
+        // 6. Logique pour l'ajout de Langues (réutilisation de l'ancien script)
+        document.getElementById('add-language-btn').addEventListener('click', function() {
+            let container = document.getElementById('languages-container');
+            
+            let newLanguage = document.createElement('div');
+            newLanguage.className = 'language-item new-item';
+            
+            newLanguage.innerHTML = `
+                <input type="text" name="language[]" placeholder="Langue (Ex: Anglais)">
+                <select name="level[]">
+                    <option value="natif">Natif</option>
+                    <option value="bilingue">Bilingue</option>
+                    <option value="professionnel">Professionnel</option>
+                    <option value="courant">Courant</option>
+                    <option value="débutant">Débutant</option>
+                </select>
+                <button type="button" class="remove-language-btn" onclick="this.parentNode.remove()"><i class="fas fa-times"></i></button>
+            `;
+            container.appendChild(newLanguage);
+        });
+    </script>
+</body>
+</html>
